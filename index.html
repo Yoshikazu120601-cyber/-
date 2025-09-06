@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>レストラン紹介</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    h1 {
+      color: darkred;
+    }
+    #menu {
+      margin-top: 20px;
+    }
+    .dish {
+      margin: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍴 めっちゃ簡単レストラン 🍴</h1>
+  <p>ようこそ！このお店のおすすめメニューを紹介します。</p>
+
+  <div id="menu"></div>
+
+  <button onclick="showMenu()">メニューを見る</button>
+
+  <script>
+    const dishes = [
+      { name: "ハンバーグ", price: "¥800" },
+      { name: "パスタ", price: "¥900" },
+      { name: "カレーライス", price: "¥700" }
+    ];
+
+    function showMenu() {
+      const menuDiv = document.getElementById("menu");
+      menuDiv.innerHTML = ""; // 一回リセット
+
+      dishes.forEach(dish => {
+        const div = document.createElement("div");
+        div.className = "dish";
+        div.textContent = `${dish.name} - ${dish.price}`;
+        menuDiv.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
